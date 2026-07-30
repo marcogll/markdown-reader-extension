@@ -18,4 +18,10 @@ export default {
   SIDE_EXPANDED: 'side-expanded',
   MODAL: p`modal`,
   ZOOM_IMAGE: p`zoom-image`,
+  FOLDER_TREE: p`folder-tree`,
+  FOLDER_TREE_LIST: p`folder-tree-list`,
+  FOLDER_TREE_ITEM: p`folder-tree-item`,
+  FOLDER_TREE_FILE: p`folder-tree-file`,
+  FOLDER_TREE_FOLDER: p`folder-tree-folder`,
+  FOLDER_TREE_BTN: p`btn--folder-tree`,
 }

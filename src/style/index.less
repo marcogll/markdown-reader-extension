@@ -1,5 +1,6 @@
 @import url('./variable.less');
 @side-width: 260px;
+@folder-tree-width: 280px;
 
 body.md-reader {
   margin: 0;
@@ -15,6 +16,12 @@ body.md-reader {
   *:not(.mermaid *) {
     box-sizing: border-box;
   }
+
+  // CSS Custom Properties for user settings
+  --md-content-width: 900px;
+  --md-font-family: inherit;
+  --md-font-size: 16px;
+  --md-line-height: 1.7;
 
   .md-reader {
     &__side {
@@ -96,8 +103,12 @@ body.md-reader {
         margin: auto;
         color: var(--color-text-primary);
         transition: max-width 0.1s;
+        max-width: var(--md-content-width);
+        font-family: var(--md-font-family);
+        font-size: var(--md-font-size);
+        line-height: var(--md-line-height);
         &.centered {
-          max-width: 900px;
+          max-width: var(--md-content-width);
         }
         .theme(); // markdown theme
         h1,
@@ -165,6 +176,69 @@ body.md-reader {
       &--side-expand {
         display: initial;
       }
+      &--folder-tree {
+        position: absolute;
+        right: 56px;
+      }
+    }
+
+    &__folder-tree {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: @side-width;
+      width: @folder-tree-width;
+      background: var(--color-side-bg);
+      border-right: 1px solid var(--color-side-border);
+      z-index: 2;
+      overflow: auto;
+      padding: 22px 0;
+      transition: transform 0.3s, opacity 0.3s;
+      transform: translateX(-100%);
+      opacity: 0;
+      pointer-events: none;
+      &.visible {
+        transform: translateX(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+    }
+    &__folder-tree-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    &__folder-tree-item {
+      margin: 0;
+      padding: 0;
+      a {
+        display: block;
+        padding: 4px 16px;
+        text-decoration: none;
+        color: var(--color-side);
+        transition: color 0.1s, background 0.1s;
+        &:hover {
+          color: var(--color-primary);
+          background: var(--color-button-bg-hover);
+        }
+      }
+    }
+    &__folder-tree-file {
+      font-size: 13px;
+    }
+    &__folder-tree-folder {
+      display: block;
+      padding: 4px 16px;
+      cursor: pointer;
+      color: var(--color-side);
+      font-weight: 500;
+      transition: color 0.1s, background 0.1s;
+      &:hover {
+        color: var(--color-primary);
+        background: var(--color-button-bg-hover);
+      }
     }
 
     &__modal {
@@ -212,6 +286,16 @@ body.md-reader {
       &__btn--side-expand {
         transform: translateX(0);
       }
+      &__btn--folder-tree {
+        display: none;
+      }
+      &__folder-tree {
+        left: 0;
+        transform: translateX(-100%);
+        &.visible {
+          transform: translateX(0);
+        }
+      }
     }
     @media screen and (min-width: 1660px) {
       &__body {
@@ -238,6 +322,9 @@ body.md-reader {
           }
         }
       }
+      &__folder-tree {
+        display: none;
+      }
     }
   }
 
@@ -253,6 +340,13 @@ body.md-reader {
       &__btn--side-expand {
         transform: translateX(0);
       }
+      &__btn--folder-tree {
+        display: none;
+      }
+      &__folder-tree {
+        left: 0;
+        transform: translateX(-100%);
+      }
     }
   }
   &.side-expanded {
@@ -263,6 +357,30 @@ body.md-reader {
       }
       &__btn--side-expand {
         transform: translateX(-50px);
+      }
+      &__folder-tree {
+        left: @side-width;
+        &.visible {
+          transform: translateX(0);
+        }
+      }
+    }
+  }
+  &.show-folder-tree {
+    .md-reader {
+      &__folder-tree {
+        &.visible {
+          transform: translateX(0);
+          opacity: 1;
+          pointer-events: auto;
+        }
+      }
+      &__body {
+        padding-left: @side-width + @folder-tree-width;
+      }
+      &__btn--folder-tree {
+        background: var(--color-button-bg-active);
+        color: var(--color-button-active);
       }
     }
   }

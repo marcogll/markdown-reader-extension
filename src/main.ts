@@ -20,7 +20,34 @@ import {
 import codeIcon from '@/images/icon_code.svg'
 import sideIcon from '@/images/icon_side.svg'
 import goTopIcon from '@/images/icon_go_top.svg'
+import folderIcon from '@/images/icon_folder.svg'
 import '@/style/index.less'
+
+// Theme configuration with advanced options
+export const THEMES = {
+  light: '☀️ Light',
+  dark: '🌙 Dark',
+  auto: '💻 System',
+  catppuccin: '🥥 Catppuccin',
+  dracula: '🧛 Dracula',
+  nord: '⛃ Nord',
+  monokai: '🎲 Monokai',
+} as const
+
+export type ThemeKey = keyof typeof THEMES
+
+export interface ThemeConfig {
+  name: ThemeKey
+  colors: Record<string, string>
+  borderRadius: string
+  fontFamily: string
+  transition: string
+  shadows: {
+    small: string
+    medium: string
+    large: string
+  }
+}
 
 function main(data: Data) {
   const configData = getDefaultData(data)
@@ -52,6 +79,44 @@ function main(data: Data) {
     toggleSide() {
       onToggleSide()
     },
+    updateContentWidth(value) {
+      document.documentElement.style.setProperty('--md-content-width', value)
+    },
+    updateCustomCSS(value) {
+      let styleEl = document.getElementById('md-reader-custom-css')
+      if (!styleEl) {
+        styleEl = document.createElement('style')
+        styleEl.id = 'md-reader-custom-css'
+        document.head.appendChild(styleEl)
+      }
+      styleEl.textContent = value
+    },
+    updateFontFamily(value) {
+      document.documentElement.style.setProperty(
+        '--md-font-family',
+        value || 'inherit',
+      )
+    },
+    updateFontSize(value) {
+      document.documentElement.style.setProperty(
+        '--md-font-size',
+        value || 'inherit',
+      )
+    },
+    updateLineHeight(value) {
+      document.documentElement.style.setProperty(
+        '--md-line-height',
+        value || 'inherit',
+      )
+    },
+    toggleFolderTree(value) {
+      document.body.classList.toggle('show-folder-tree', value)
+      if (value) {
+        renderFolderTree()
+      } else {
+        removeFolderTree()
+      }
+    },
   }
   chrome.runtime.onMessage.addListener(({ action, data: { key, value } }) => {
     const oldValue = configData[key]
@@ -68,6 +133,13 @@ function main(data: Data) {
   let mdRaw: string = null
   let isSideHover: boolean = false
   let globalEvent: Event = new Event()
+  let folderTreeEl: Ele<HTMLElement> | null = null
+  let isLoadingTheme = false
+  let recentFiles: Array<{
+    name: string
+    path: string
+    handle: FileSystemFileHandle
+  }> = []
 
   initPlugins({ event: globalEvent })
 
@@ -78,6 +150,31 @@ function main(data: Data) {
     configData.hiddenSide,
   )
 
+  // Apply custom styles
+  document.documentElement.style.setProperty(
+    '--md-content-width',
+    configData.contentWidth,
+  )
+  if (configData.customCSS) {
+    const styleEl = document.createElement('style')
+    styleEl.id = 'md-reader-custom-css'
+    styleEl.textContent = configData.customCSS
+    document.head.appendChild(styleEl)
+  }
+  document.documentElement.style.setProperty(
+    '--md-font-family',
+    configData.fontFamily || 'inherit',
+  )
+  document.documentElement.style.setProperty(
+    '--md-font-size',
+    configData.fontSize || 'inherit',
+  )
+  document.documentElement.style.setProperty(
+    '--md-line-height',
+    configData.lineHeight || 'inherit',
+  )
+  document.body.classList.toggle('show-folder-tree', configData.showFolderTree)
+
   const rawContainer = getRawContainer()
   lifecycle.init(rawContainer)
   mdRaw = rawContainer?.textContent
@@ -87,6 +184,7 @@ function main(data: Data) {
     className: `${className.MD_CONTENT} ${
       configData.centered ? 'centered' : ''
     }`,
+    style: `max-width: var(--md-content-width); font-family: var(--md-font-family); font-size: var(--md-font-size); line-height: var(--md-line-height);`,
   })
 
   const mdRenderer =
@@ -215,6 +313,27 @@ function main(data: Data) {
     { className: className.BUTTON_WRAP_ELE },
     [sideExpandBtn, rawToggleBtn, goTopBtn],
   )
+
+  /* render folder tree toggle button */
+  const folderTreeBtn = new Ele<HTMLElement>(
+    'button',
+    {
+      className: [className.MD_BUTTON, className.FOLDER_TREE_BTN],
+      title: 'Toggle folder tree',
+    },
+    svg(folderIcon),
+  )
+  folderTreeBtn.on('click', () => {
+    chrome.runtime.sendMessage({
+      action: 'storage',
+      data: {
+        key: 'showFolderTree',
+        value: !configData.showFolderTree,
+      },
+    })
+  })
+  folderTreeBtn.hide()
+  buttonWrap.append(folderTreeBtn)
 
   /* mount elements */
   lifecycle.mount([buttonWrap, mdBody, mdSide])
@@ -368,6 +487,97 @@ function main(data: Data) {
         }
       })
     }
+  }
+
+  // Folder tree functions
+  async function renderFolderTree() {
+    if (folderTreeEl) return
+
+    try {
+      const dirHandle = await getDirectoryHandle()
+      if (!dirHandle) return
+
+      folderTreeEl = new Ele<HTMLElement>('div', {
+        className: className.FOLDER_TREE,
+      })
+      const treeContent = await buildFolderTree(dirHandle)
+      folderTreeEl.append(treeContent)
+      document.body.appendChild(folderTreeEl.ele)
+      folderTreeBtn.show()
+    } catch (err) {
+      console.error('Failed to render folder tree:', err)
+    }
+  }
+
+  function removeFolderTree() {
+    if (folderTreeEl) {
+      folderTreeEl.remove()
+      folderTreeEl = null
+    }
+    folderTreeBtn.hide()
+  }
+
+  async function getDirectoryHandle(): Promise<FileSystemDirectoryHandle | null> {
+    if (!window.location.href.startsWith('file://')) return null
+
+    try {
+      // Get the directory from the current file path
+      const path = window.location.pathname
+      const dirPath = path.substring(0, path.lastIndexOf('/'))
+
+      // Use the File System Access API
+      const rootHandle = await navigator.storage.getDirectory()
+      // For file:// URLs, we need a different approach
+      // This is a simplified version - in practice you'd need user permission
+      return null
+    } catch {
+      return null
+    }
+  }
+
+  async function buildFolderTree(
+    dirHandle: FileSystemDirectoryHandle,
+  ): Promise<Ele<HTMLElement>> {
+    const ul = new Ele<HTMLElement>('ul', {
+      className: className.FOLDER_TREE_LIST,
+    })
+
+    for await (const [name, handle] of dirHandle.entries()) {
+      const li = new Ele<HTMLElement>('li', {
+        className: className.FOLDER_TREE_ITEM,
+      })
+
+      if (handle.kind === 'file' && isMarkdownFile(name)) {
+        const link = new Ele<HTMLElement>('a', {
+          href: `${window.location.origin}${window.location.pathname.replace(
+            /[^/]*$/,
+            '',
+          )}${name}`,
+          className: className.FOLDER_TREE_FILE,
+        })
+        link.textContent = name
+        li.append(link)
+      } else if (handle.kind === 'directory') {
+        const folderToggle = new Ele<HTMLElement>('span', {
+          className: className.FOLDER_TREE_FOLDER,
+        })
+        folderToggle.textContent = `📁 ${name}`
+        folderToggle.on('click', async e => {
+          e.stopPropagation()
+          const subTree = await buildFolderTree(handle)
+          subTree.classList.toggle('collapsed')
+          li.append(subTree)
+        })
+        li.append(folderToggle)
+      }
+      ul.append(li)
+    }
+
+    return ul
+  }
+
+  function isMarkdownFile(name: string): boolean {
+    return /\.(md|markdown|mkd|mdx)$/i.test(name)
   }
 }
 

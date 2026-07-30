@@ -10,6 +10,12 @@ export interface Data {
   mdPlugins?: typeof MD_PLUGINS
   pageTheme?: typeof PAGE_THEMES[0]
   hiddenSide?: boolean
+  contentWidth?: string
+  customCSS?: string
+  fontFamily?: string
+  fontSize?: string
+  lineHeight?: string
+  showFolderTree?: boolean
 }
 
 export function getDefaultData(mergeData: Data = {}): Data {
@@ -21,6 +27,12 @@ export function getDefaultData(mergeData: Data = {}): Data {
     language: i18n().locale,
     mdPlugins: [...MD_PLUGINS],
     pageTheme: PAGE_THEMES[0],
+    contentWidth: '800px',
+    customCSS: '',
+    fontFamily: '',
+    fontSize: '',
+    lineHeight: '',
+    showFolderTree: false,
     ...mergeData,
   }
 }

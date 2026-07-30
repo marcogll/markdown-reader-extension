@@ -34,9 +34,15 @@ importers:
       '@smui/switch':
         specifier: ^4.2.0
         version: 4.2.0
+      '@smui/textfield':
+        specifier: ^9.0.1
+        version: 9.0.1
       '@traptitech/markdown-it-katex':
         specifier: ^3.6.0
         version: 3.6.0
+      '@viz-js/viz':
+        specifier: ^3.27.0
+        version: 3.28.0
       highlight.js:
         specifier: ^11.6.0
         version: 11.6.0
@@ -448,10 +454,22 @@ packages:
         integrity: sha512-ersYpoqvb0hGP2lFdOtNlue5m74H/eOEtpbb5r4Sk8lmwaDh+Gj8xbX93AAE2Jfq/p6XcEmHB6CsGoATi5JHOQ==,
       }
 
+  '@smui/common@9.0.1':
+    resolution:
+      {
+        integrity: sha512-tnjQ4n3xmEMQdKtr5qHwl/t4pmjU9ntbit/4eD0N2vsF9kzjql3WDBAf6vhQKMZK5c1SGQ1vKRmoU5tv5tCTSw==,
+      }
+
   '@smui/floating-label@4.2.0':
     resolution:
       {
         integrity: sha512-EQhJkzt0AMqbBj/bxY9TmovsPVPxVcfQCZZrpfbJ0V2PqyZGOVXEjggGpa638PcRHPX44NjSSCnJNiKa6SCGEQ==,
+      }
+
+  '@smui/floating-label@9.0.1':
+    resolution:
+      {
+        integrity: sha512-jiA+boj02qFRSzQood8lvFgBwAwoARco1tbvIA/zrmgfcMKO+/tS3wtxNxSRg4JIkdHLYkncGS4urMpKA48H0Q==,
       }
 
   '@smui/form-field@4.2.0':
@@ -464,6 +482,12 @@ packages:
     resolution:
       {
         integrity: sha512-FA/btw+A97pUGYejkdZmSSQ2V6pnAVcgY4W7qNagRlfuyxfHf7a+rFQjgj8eN4hRBSihh8hcV+Tyfo+2oCOYog==,
+      }
+
+  '@smui/line-ripple@9.0.1':
+    resolution:
+      {
+        integrity: sha512-MXJhXEci+9wAyEKa8Fnwr7txjly6sLiacCy4xOi01Dea01h+lCG16QiI7zdE9/vM+0stYo0A28FNUSMpDO1QyA==,
       }
 
   '@smui/list@4.2.0':
@@ -490,6 +514,12 @@ packages:
         integrity: sha512-6HY/N2e8jFZgtrM1xBpniYrZGhBRuM26PpFAHce6BjHB2IUDd+hdQbGmsiQnoQ6CsXhTuDyHL8c2RMfuSRbAJg==,
       }
 
+  '@smui/notched-outline@9.0.1':
+    resolution:
+      {
+        integrity: sha512-21HgAXxjrAPjHNskH3QtA7FFcwjXuvnbh0NVsM8XckymLI3C/UeoooZACB8AEeVN37VbSQ6Z3pcdBgHQAZGLVg==,
+      }
+
   '@smui/radio@4.2.0':
     resolution:
       {
@@ -502,6 +532,12 @@ packages:
         integrity: sha512-oTaPC/6FAYwifth9AvkUuIC5SenMPITg1yZSdD9B1Wcgi2NRAWuMDV2j6Kc+yYgv6iUCKlQ26fCxK2xmYwqhug==,
       }
 
+  '@smui/ripple@9.0.1':
+    resolution:
+      {
+        integrity: sha512-GHUfIwFlTUy1N3bfjiWC0Rq2jBoDv8XaUhS0qafI2ul1IqkQRxlbQmqM/UTxHvF7rudhDPvr0zol1rPUudWajg==,
+      }
+
   '@smui/select@4.2.0':
     resolution:
       {
@@ -512,6 +548,12 @@ packages:
     resolution:
       {
         integrity: sha512-PZPPtLku+RsQsbdLbpqyLcpM314F1f37TdyNfgPz4sGE32o7jkkldbMzNaWSlr3eoUo6BkEXs5hrDpPMpe6Ciw==,
+      }
+
+  '@smui/textfield@9.0.1':
+    resolution:
+      {
+        integrity: sha512-LOG2M/5lk5tYsO5uSHukpOw2NvF7E0LYz/rL11rIOsWYoAUK2I9DTupxTcyRyOA8aPDO4a2tS7fXDFgz4/Mi5Q==,
       }
 
   '@traptitech/markdown-it-katex@3.6.0':
@@ -656,6 +698,12 @@ packages:
     resolution:
       {
         integrity: sha512-4nZOdMwSPHZ4pTEZzSp0AsTM4K7Qmu40UKW4tJDiOVs20UzYF9l+qUe4s0ftfN0pin06n+5cWWDJXH+sbhAiDw==,
+      }
+
+  '@viz-js/viz@3.28.0':
+    resolution:
+      {
+        integrity: sha512-nPt+jbGHGgd7lUQLBT79/4lChIzeW44I+hFrscx18AnpNyX9vdRFVNwVbKz9eq+ACeKSm4bFQns17WhCW11eWQ==,
       }
 
   '@webassemblyjs/ast@1.11.1':
@@ -3787,6 +3835,12 @@ packages:
         integrity: sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==,
       }
 
+  safevalues@1.2.0:
+    resolution:
+      {
+        integrity: sha512-zIsuhjYvJCjfsfjoim2ab6gLKFYAnTiDSJGh0cC3T44L/4kNLL90hBG2BzrXPrHA3f8Ms8FSJ1mljKH5dVR1cw==,
+      }
+
   sander@0.5.1:
     resolution:
       {
@@ -4852,10 +4906,18 @@ snapshots:
       '@material/dom': 11.0.0
       svelte: 3.50.0
 
+  '@smui/common@9.0.1':
+    dependencies:
+      safevalues: 1.2.0
+
   '@smui/floating-label@4.2.0':
     dependencies:
       '@material/floating-label': 11.0.0
       '@smui/common': 4.2.0
+
+  '@smui/floating-label@9.0.1':
+    dependencies:
+      '@smui/common': 9.0.1
 
   '@smui/form-field@4.2.0':
     dependencies:
@@ -4868,6 +4930,10 @@ snapshots:
     dependencies:
       '@material/line-ripple': 11.0.0
       '@smui/common': 4.2.0
+
+  '@smui/line-ripple@9.0.1':
+    dependencies:
+      '@smui/common': 9.0.1
 
   '@smui/list@4.2.0':
     dependencies:
@@ -4896,6 +4962,11 @@ snapshots:
       '@material/notched-outline': 11.0.0
       '@smui/common': 4.2.0
 
+  '@smui/notched-outline@9.0.1':
+    dependencies:
+      '@smui/common': 9.0.1
+      '@smui/floating-label': 9.0.1
+
   '@smui/radio@4.2.0':
     dependencies:
       '@material/radio': 11.0.0
@@ -4906,6 +4977,10 @@ snapshots:
     dependencies:
       '@material/dom': 11.0.0
       '@material/ripple': 11.0.0
+
+  '@smui/ripple@9.0.1':
+    dependencies:
+      '@smui/common': 9.0.1
 
   '@smui/select@4.2.0':
     dependencies:
@@ -4929,6 +5004,14 @@ snapshots:
       '@material/switch': 11.0.0
       '@smui/common': 4.2.0
       '@smui/ripple': 4.2.0
+
+  '@smui/textfield@9.0.1':
+    dependencies:
+      '@smui/common': 9.0.1
+      '@smui/floating-label': 9.0.1
+      '@smui/line-ripple': 9.0.1
+      '@smui/notched-outline': 9.0.1
+      '@smui/ripple': 9.0.1
 
   '@traptitech/markdown-it-katex@3.6.0':
     dependencies:
@@ -5005,6 +5088,8 @@ snapshots:
       '@types/node': 18.7.14
       '@types/source-list-map': 0.1.2
       source-map: 0.7.4
+
+  '@viz-js/viz@3.28.0': {}
 
   '@webassemblyjs/ast@1.11.1':
     dependencies:
@@ -6799,6 +6884,8 @@ snapshots:
   safe-buffer@5.2.1: {}
 
   safer-buffer@2.1.2: {}
+
+  safevalues@1.2.0: {}
 
   sander@0.5.1:
     dependencies:
