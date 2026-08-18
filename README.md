@@ -1,6 +1,39 @@
-# Markdown Reader
+<p align="center">
+  <a href="https://soul23.mx">
+    <picture>
+      <source
+        media="(prefers-color-scheme: dark)"
+        srcset="https://raw.githubusercontent.com/marcogll/mg_data_storage/refs/heads/main/soul23/logo/soul23_logo_wh.png">
+      <source
+        media="(prefers-color-scheme: light)"
+        srcset="https://raw.githubusercontent.com/marcogll/mg_data_storage/refs/heads/main/soul23/logo/soul23_logo_blk.png">
+      <img
+        src="https://raw.githubusercontent.com/marcogll/mg_data_storage/refs/heads/main/soul23/logo/soul23_logo_blk.png"
+        width="110"
+        alt="Soul:23">
+    </picture>
+  </a>
+</p>
 
-<img alt="Markdown Reader Logo" src="https://raw.githubusercontent.com/md-reader/md-reader/main/src//images/logo-stroke.svg" align="right" width="120">
+<h1 align="center">Markdown Reader (Catppuccin)</h1>
+
+<p align="center">
+  Browser extension to preview Markdown documents with Catppuccin theme enhancements and file operations.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/TypeScript-3a3a3a?style=flat-square&logo=typescript&logoColor=white">
+  <img src="https://img.shields.io/badge/pnpm-3a3a3a?style=flat-square&logo=pnpm&logoColor=white">
+  <img src="https://img.shields.io/badge/Chrome-3a3a3a?style=flat-square&logo=googlechrome&logoColor=white">
+</p>
+
+---
+
+## Description
+
+Browser extension that enables in-browser preview of Markdown documents from `file://`, `http://` and `https://` URLs, with support for `.md`, `.mkd`, `.mdx` and `.markdown` extensions. Includes syntax plugins (emoji, math, flowcharts, Gantt charts, TOC, abbreviations, alerts), light/dark themes, hot reloading, sidebar directory and web extension shortcuts.
+
+This version ships Catppuccin theme enhancements and additional file operations on top of the upstream Markdown Reader 2.x codebase.
 
 English | [中文](./README-cn.md) | [한국어](./README-ko.md)
 
